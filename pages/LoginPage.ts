@@ -20,7 +20,9 @@ export class LoginPage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto("https://www.saucedemo.com/");
+    //await this.page.goto("https://www.saucedemo.com/");
+    //Added baseURL in playwright.config.ts
+    await this.page.goto("/");
   }
 
   async login(username: string, password: string): Promise<void> {
@@ -31,6 +33,9 @@ export class LoginPage {
   async getErrorMessage() {
     const error = await this.errorMessage.textContent();
     console.log(error);
+    return error;
   }
-  async closeErrorMessage() {}
+  async closeErrorMessage() {
+    await this.errorButton.click();
+  }
 }
